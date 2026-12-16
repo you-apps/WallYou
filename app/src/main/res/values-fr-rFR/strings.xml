@@ -108,4 +108,5 @@
     <string name="apply_image_filters_desc">Flou, teinte, luminosité, etc.</string>
     <string name="days">jours</string>
     <string name="hours">heures</string>
+    <string name="time_interval_desc">Exécuter uniquement entre les heures indiquées.</string>
 </resources>
