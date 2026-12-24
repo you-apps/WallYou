@@ -56,6 +56,11 @@ class MainModel : ViewModel() {
 
     var page: Int = 1
 
+    // name of the api [wallpapers] currently belongs to; unlike per-destination
+    // Compose state this survives navigation, so returning to a page whose
+    // wallpapers were replaced by another api still refetches
+    var fetchedWallpapersForApi: String? = null
+
     private var wallpaperJob: Job? = null
     fun fetchWallpapers(onException: (Exception, WallpaperApiWrapper) -> Unit) {
         // ensure that only one job for loading new wallpapers is run at a time

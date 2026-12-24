@@ -43,10 +43,6 @@ fun WallpaperPage(
 
     var selectedIndex by rememberSaveable { mutableStateOf<Int?>(null) }
 
-    var fetchedWallpapers by rememberSaveable {
-        mutableStateOf(false)
-    }
-
     fun fetchMoreWallpapers() {
         viewModel.fetchWallpapers { exception, responsibleApi ->
             // suppress errors when a request is cancelled by user navigation
@@ -61,13 +57,14 @@ fun WallpaperPage(
     }
 
     LaunchedEffect(Unit) {
-        // prevent loading the same page a second time
-        if (fetchedWallpapers) return@LaunchedEffect
+        // prevent reloading the same page (e.g. on rotation), but refetch
+        // when the shared wallpaper list belongs to a different api
+        if (viewModel.fetchedWallpapersForApi == viewModel.api.name) return@LaunchedEffect
 
         viewModel.clearWallpapers()
         fetchMoreWallpapers()
 
-        fetchedWallpapers = true
+        viewModel.fetchedWallpapersForApi = viewModel.api.name
     }
 
     Box(

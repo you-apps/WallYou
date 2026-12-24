@@ -76,7 +76,14 @@ private fun MainContent(
         } else {
             viewModel.currentDestination
         }
-        initialPage?.route?.runCatching { navController.navigate(this) }
+        initialPage?.route?.runCatching {
+            navController.navigate(this) {
+                // replace the start destination so system back exits instead
+                // of landing on the first API page
+                popUpTo(navController.graph.startDestinationId) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             if (DrawerScreens.apiScreens.any { it.route == destination.route }) {

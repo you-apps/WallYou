@@ -108,7 +108,13 @@ fun NavigationDrawer(
                         onClick = {
                             scope.launch {
                                 drawerState.close()
-                                navController.navigate(screen.route)
+                                navController.navigate(screen.route) {
+                                    popUpTo(navController.graph.startDestinationId) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
                             viewModel.currentDestination = screen
                         },
