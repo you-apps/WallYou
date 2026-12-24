@@ -9,7 +9,7 @@ import retrofit2.http.Query
 interface Pixabay {
     @GET("{category}/search/{query}/")
     @Headers(
-        "Accept: 'application/json",
+        "Accept: application/json",
         "x-bootstrap-cache-miss: 1",
         "x-fetch-bootstrap: 1"
     )
