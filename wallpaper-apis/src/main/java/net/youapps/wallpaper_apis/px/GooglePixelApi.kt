@@ -32,7 +32,7 @@ class GooglePixelApi : WallpaperApi() {
         if (wallpapers.isEmpty()) {
             updateWallpaperList()
         }
-        return wallpapers.subList((page - 1) * resultsPerPage, page * resultsPerPage)
+        return wallpapers.drop((page - 1) * resultsPerPage).take(resultsPerPage)
     }
 
     override suspend fun getRandomWallpaperUrl(): String? {
